@@ -1,0 +1,598 @@
+desc:Pedalboard – giả lập effect guitar điện (33 preset)
+tags:guitar amp distortion multi-effect
+//author: O0987 Pedalboard
+// File này được sinh ra bởi reaper/build.js từ reaper/dsp.eel. Sửa dsp.eel rồi chạy lại build, đừng sửa trực tiếp.
+// Thứ tự: Gate, Comp, Wah, Overdrive, Distortion, Amp, Cab, Mèo, EQ, Phaser, Chorus, Tremolo, Delay, Reverb.
+
+in_pin:Left
+in_pin:Right
+out_pin:Left
+out_pin:Right
+
+slider1:preset=1<0,33,1{— Tuỳ chỉnh —,Clean trong,Crunch blues,Rock rhythm,Lead solo,Metal,Ambient,Funk wah,Fuzz 60s,Phaser 70s,Jazz ấm,Country slapback,Surf rung,Pop clean sáng,Classic rock 70s,Grunge 90s,Pop punk,Lead blues hát,Lead ballad,Wah cố định,Thrash 80s,Modern djent,Doom / stoner,Delay chấm dôi,Shoegaze,Pad vô tận,Tremolo 60s,Rung vuông,Radio cũ (lo-fi),Lead solo cơ bản,Mèo con,Mèo nhà đòi ăn,Mèo hoang gào đêm,Mèo cãi nhau}>Preset
+slider2:in_ch=0<0,2,1{Trộn trái + phải,Trái (Input 1),Phải (Input 2)}>Kênh vào
+slider3:in_db=0<-12,24,0.1>Input (dB)
+slider4:out_db=-6<-40,6,0.1>Master (dB)
+slider5:quality=1<0,1,1{Tiết kiệm CPU,Cao (oversampling 2x)}>Chất lượng tầng méo
+slider6:ph_pos=0<0,1,1{Sau EQ (mặc định),Trước Wah / Overdrive}>Vị trí Phaser
+slider7:gate_on=0<0,1,1{Tắt,Bật}>━━ GATE ━━
+slider8:gate_threshold=-60<-90,-20,0.1>Gate › Thresh (dB)
+slider9:gate_release=150<20,500,1:log>Gate › Release (ms)
+slider10:comp_on=1<0,1,1{Tắt,Bật}>━━ COMP ━━
+slider11:comp_sustain=4<0,10,0.1>Comp › Sustain
+slider12:comp_attack=12<1,50,1:log>Comp › Attack (ms)
+slider13:comp_level=0<-12,12,0.1>Comp › Level (dB)
+slider14:wah_on=0<0,1,1{Tắt,Bật}>━━ WAH ━━
+slider15:wah_mode=0<0,1,1{Auto,Pedal}>Wah › Kiểu
+slider16:wah_sens=5<0,10,0.1>Wah › Sens
+slider17:wah_pos=1<0,10,0.1>Wah › Pedal
+slider18:wah_reso=5<0,10,0.1>Wah › Reso
+slider19:od_on=0<0,1,1{Tắt,Bật}>━━ OVERDRIVE ━━
+slider20:od_drive=4<0,10,0.1>Overdrive › Drive
+slider21:od_tone=5<0,10,0.1>Overdrive › Tone
+slider22:od_level=6<0,10,0.1>Overdrive › Level
+slider23:dist_on=0<0,1,1{Tắt,Bật}>━━ DISTORTION ━━
+slider24:dist_mode=0<0,1,1{Dist,Fuzz}>Distortion › Kiểu
+slider25:dist_gain=6<0,10,0.1>Distortion › Gain
+slider26:dist_tone=5<0,10,0.1>Distortion › Tone
+slider27:dist_level=5<0,10,0.1>Distortion › Level
+slider28:amp_on=1<0,1,1{Tắt,Bật}>━━ AMP ━━
+slider29:amp_channel=0<0,2,1{Clean,Crunch,Lead}>Amp › Kênh
+slider30:amp_gain=3<0,10,0.1>Amp › Gain
+slider31:amp_bass=5.5<0,10,0.1>Amp › Bass
+slider32:amp_mid=5<0,10,0.1>Amp › Middle
+slider33:amp_treble=6.5<0,10,0.1>Amp › Treble
+slider34:amp_presence=6<0,10,0.1>Amp › Presence
+slider35:amp_master=6<0,10,0.1>Amp › Master
+slider36:cab_on=1<0,1,1{Tắt,Bật}>━━ CAB ━━
+slider37:cab_type=1<0,2,1{1x12,2x12,4x12}>Cab › Thùng
+slider38:cab_mic=6<0,10,0.1>Cab › Mic
+slider39:cab_body=5<0,10,0.1>Cab › Body
+slider40:cab_level=0<-12,12,0.1>Cab › Level (dB)
+slider41:eq_on=0<0,1,1{Tắt,Bật}>━━ EQ ━━
+slider42:eq_b100=0<-12,12,0.1>EQ › 100 (dB)
+slider43:eq_b400=0<-12,12,0.1>EQ › 400 (dB)
+slider44:eq_b1k=0<-12,12,0.1>EQ › 1k (dB)
+slider45:eq_b2k5=0<-12,12,0.1>EQ › 2.5k (dB)
+slider46:eq_b6k=0<-12,12,0.1>EQ › 6k (dB)
+slider47:eq_level=0<-12,12,0.1>EQ › Level (dB)
+slider48:phaser_on=0<0,1,1{Tắt,Bật}>━━ PHASER ━━
+slider49:phaser_stages=0<0,1,1{4 tầng,8 tầng}>Phaser › Tầng
+slider50:phaser_rate=0.5<0.05,5,0.01:log>Phaser › Rate (Hz)
+slider51:phaser_depth=7<0,10,0.1>Phaser › Depth
+slider52:phaser_fb=4<0,10,0.1>Phaser › Reso
+slider53:chorus_on=1<0,1,1{Tắt,Bật}>━━ CHORUS ━━
+slider54:chorus_rate=0.7<0.1,5,0.01:log>Chorus › Rate (Hz)
+slider55:chorus_depth=5<0,10,0.1>Chorus › Depth
+slider56:chorus_mix=40<0,100,1>Chorus › Mix (%)
+slider57:trem_on=0<0,1,1{Tắt,Bật}>━━ TREMOLO ━━
+slider58:trem_wave=0<0,1,1{Sine,Square}>Tremolo › Sóng
+slider59:trem_rate=4.5<0.5,12,0.01:log>Tremolo › Rate (Hz)
+slider60:trem_depth=6<0,10,0.1>Tremolo › Depth
+slider61:delay_on=1<0,1,1{Tắt,Bật}>━━ DELAY ━━
+slider62:delay_mode=1<0,1,1{Mono,Ping-pong}>Delay › Kiểu
+slider63:delay_time=420<40,1200,1:log>Delay › Time (ms)
+slider64:delay_feedback=25<0,95,1>Delay › Repeat (%)
+slider65:delay_tone=6<0,10,0.1>Delay › Tone
+slider66:delay_mix=18<0,100,1>Delay › Mix (%)
+slider67:reverb_on=1<0,1,1{Tắt,Bật}>━━ REVERB ━━
+slider68:reverb_type=1<0,2,1{Room,Hall,Plate}>Reverb › Kiểu
+slider69:reverb_decay=2.6<0.3,8,0.01:log>Reverb › Decay (s)
+slider70:reverb_pre=25<0,120,1>Reverb › Pre-delay (ms)
+slider71:reverb_tone=6<0,10,0.1>Reverb › Tone
+slider72:reverb_mix=25<0,100,1>Reverb › Mix (%)
+slider73:meow_on=0<0,1,1{Tắt,Bật}>━━ MÈO ━━
+slider74:meow_voice=1<0,2,1{Nhỏ,Vừa,Lớn}>Mèo › Giọng
+slider75:meow_sens=6<0,10,0.1>Mèo › Sens
+slider76:meow_time=450<120,1500,1:log>Mèo › Time (ms)
+slider77:meow_bend=4<0,10,0.1>Mèo › Bend
+slider78:meow_level=0<-12,12,0.1>Mèo › Level (dB)
+
+@init
+// EEL2 variable names are not case-sensitive: lp is LP, r is R.
+ext_noinit = 1;
+DN = 0.00000000000000000001; // 1e-20 (EEL2 has no exponent notation)
+LP = 0; HP = 1; BP = 2; PK = 3; LS = 4; HS = 5; AP = 6;
+
+/* ---------- helpers ---------- */
+// tanh as a Pade approximation (no exp: this runs several times per sample).
+function th(x) ( x >= 3 ? 1 : x <= -3 ? -1 : x*(27 + x*x)/(27 + 9*x*x); );
+function db2(d) ( pow(10, d/20); );
+function clamp(x, a, b) ( min(max(x, a), b); );
+function sclip(x) local(a) ( x = clamp(x, -4, 4); a = abs(x); a <= 0.8 ? x : (x > 0 ? 1 : -1) * (0.8 + 0.19*th((a - 0.8)/0.19)); );
+
+// Biquad matching the Web Audio BiquadFilterNode: lowpass/highpass take Q in dB, shelves ignore Q (slope 1).
+function bq_coef(t, f, q, g) instance(b0,b1,b2,a1,a2) local(w,c,s,al,A,a0,sA)
+(
+  f = clamp(f, 0.05, srate*0.49);
+  w = 2*$pi*f/srate; c = cos(w); s = sin(w);
+  t == LP ? (
+    al = s/(2*pow(10, q/20)); b0 = (1-c)/2; b1 = 1-c; b2 = b0; a0 = 1+al; a1 = -2*c; a2 = 1-al;
+  ) : t == HP ? (
+    al = s/(2*pow(10, q/20)); b0 = (1+c)/2; b1 = -(1+c); b2 = b0; a0 = 1+al; a1 = -2*c; a2 = 1-al;
+  ) : t == BP ? (
+    al = s/(2*q); b0 = al; b1 = 0; b2 = -al; a0 = 1+al; a1 = -2*c; a2 = 1-al;
+  ) : t == PK ? (
+    A = pow(10, g/40); al = s/(2*q);
+    b0 = 1+al*A; b1 = -2*c; b2 = 1-al*A; a0 = 1+al/A; a1 = -2*c; a2 = 1-al/A;
+  ) : t == LS ? (
+    A = pow(10, g/40); sA = sqrt(A)*s*sqrt(2);
+    b0 = A*((A+1)-(A-1)*c+sA); b1 = 2*A*((A-1)-(A+1)*c); b2 = A*((A+1)-(A-1)*c-sA);
+    a0 = (A+1)+(A-1)*c+sA; a1 = -2*((A-1)+(A+1)*c); a2 = (A+1)+(A-1)*c-sA;
+  ) : t == HS ? (
+    A = pow(10, g/40); sA = sqrt(A)*s*sqrt(2);
+    b0 = A*((A+1)+(A-1)*c+sA); b1 = -2*A*((A-1)+(A+1)*c); b2 = A*((A+1)+(A-1)*c-sA);
+    a0 = (A+1)-(A-1)*c+sA; a1 = 2*((A-1)-(A+1)*c); a2 = (A+1)-(A-1)*c-sA;
+  ) : (
+    al = s/(2*q); b0 = 1-al; b1 = -2*c; b2 = 1+al; a0 = 1+al; a1 = -2*c; a2 = 1-al;
+  );
+  b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+);
+// DN keeps filter states out of the (very slow) denormal range once the input goes silent.
+function bq(x) instance(b0,b1,b2,a1,a2,z1,z2) local(y) ( y = b0*x + z1; z1 = b1*x - a1*y + z2 + DN; z2 = b2*x - a2*y; y; );
+
+/* Waveshapers (input already multiplied by the drive gain, clipped to +-R like the Web Audio curve). */
+TH02 = th(0.2); TH025 = th(0.25);
+function shp(t, v)
+(
+  t == 0 ? th(v + 0.2) - TH02 :                                   // overdrive
+  t == 1 ? v / pow(1 + pow(abs(v), 2.5), 0.4) :                   // distortion
+  t == 2 ? (v > 0 ? 1 - exp(-v) : -0.7*(1 - exp(1.6*v))) :        // fuzz
+  t == 3 ? th(v + 0.25) - TH025 :                                 // amp stage 1
+  th(v);                                                          // amp stage 2, power stage
+);
+// 2x oversampled shaper (Quality = High): 4th-order Butterworth up and down at 0.42 x srate.
+function os_sec(q, n) local(w,c,s,al,a0)
+(
+  w = 2*$pi*0.42/2; c = cos(w); s = sin(w); al = s/(2*q); a0 = 1+al;
+  OSC[n*5] = (1-c)/2/a0; OSC[n*5+1] = (1-c)/a0; OSC[n*5+2] = (1-c)/2/a0; OSC[n*5+3] = -2*c/a0; OSC[n*5+4] = (1-al)/a0;
+);
+function os(x, t, R) instance(u0,u1,u2,u3,d0,d1,d2,d3) local(s, y)
+(
+  // first sub-sample: the input (x2 for the zero-stuffing loss)
+  s = 2*x;
+  y = oc0*s + u0; u0 = oc1*s - oc3*y + u1 + DN; u1 = oc2*s - oc4*y; s = y;
+  y = oc5*s + u2; u2 = oc6*s - oc8*y + u3;      u3 = oc7*s - oc9*y;
+  s = shp(t, clamp(y, -R, R));
+  y = oc0*s + d0; d0 = oc1*s - oc3*y + d1 + DN; d1 = oc2*s - oc4*y; s = y;
+  y = oc5*s + d2; d2 = oc6*s - oc8*y + d3;      d3 = oc7*s - oc9*y;
+  // second sub-sample: zero in; only this one is kept (decimation)
+  y = u0;         u0 = u1 - oc3*y + DN;         u1 = -oc4*y; s = y;
+  y = oc5*s + u2; u2 = oc6*s - oc8*y + u3;      u3 = oc7*s - oc9*y;
+  s = shp(t, clamp(y, -R, R));
+  y = oc0*s + d0; d0 = oc1*s - oc3*y + d1 + DN; d1 = oc2*s - oc4*y; s = y;
+  y = oc5*s + d2; d2 = oc6*s - oc8*y + d3;      d3 = oc7*s - oc9*y;
+  y;
+);
+
+/* Delay lines in the memory pool. Read before write: read(d) is the input from d samples ago. */
+memtop = 0;
+function alloc(n) local(p) ( p = memtop; memtop += n; memset(p, 0, n); p; );
+function dl_init(n) instance(buf, len, p) ( len = n; buf = alloc(n); p = 0; );
+function dl_read(d) instance(buf, len, p) local(r, i, f, a)
+( r = p - clamp(d, 1, len - 2); r < 0 ? r += len; i = floor(r); f = r - i; a = buf[i]; i += 1; i >= len ? i = 0; a + (buf[i] - a)*f; );
+function dl_read0(d) instance(buf, len, p) local(r, i, f, a)
+( r = p - 1 - clamp(d, 0, len - 2); r < 0 ? r += len; i = floor(r); f = r - i; a = buf[i]; i += 1; i >= len ? i = 0; a + (buf[i] - a)*f; );
+function dl_write(x) instance(buf, len, p) ( buf[p] = x; p += 1; p >= len ? p = 0; );
+
+/* ---------- memory ---------- */
+OSC = alloc(16);
+os_sec(0.5412, 0); os_sec(1.3066, 1);
+oc0 = OSC[0]; oc1 = OSC[1]; oc2 = OSC[2]; oc3 = OSC[3]; oc4 = OSC[4]; oc5 = OSC[5]; oc6 = OSC[6]; oc7 = OSC[7]; oc8 = OSC[8]; oc9 = OSC[9];
+PT = alloc(33 * 96); SNAP = alloc(96);
+dA.dl_init(ceil(srate*2.05)); dB.dl_init(ceil(srate*2.05));
+chL.dl_init(ceil(srate*0.05)); chR.dl_init(ceil(srate*0.05));
+mwDl.dl_init(ceil(srate*0.05));
+rvp.dl_init(ceil(srate*0.13));
+// Cat formants (mouth, F1, F2): u, o, a, e, i — copies MEOW_V in js/effects.js
+MV = alloc(15);
+MV[0]=0;    MV[1]=320; MV[2]=750;
+MV[3]=0.12; MV[4]=480; MV[5]=950;
+MV[6]=0.3;  MV[7]=760; MV[8]=1250;
+MV[9]=0.6;  MV[10]=500; MV[11]=1900;
+MV[12]=1;   MV[13]=300; MV[14]=2300;
+function meow_f(c, k) local(i, a0, ak, b0, bk)
+(
+  c = clamp(c, 0, 1);
+  i = c > 0.6 ? 9 : c > 0.3 ? 6 : c > 0.12 ? 3 : 0;
+  a0 = MV[i]; ak = MV[i + k]; b0 = MV[i + 3]; bk = MV[i + 3 + k];
+  ak * pow(bk / ak, (c - a0) / (b0 - a0));
+);
+// Reverb: 8 lines and 4 diffusers, each group sharing one write position (unrolled in @sample for speed).
+RMAX = ceil(srate*0.11) + 4; rwp = 0;
+rb0 = alloc(RMAX); rb1 = alloc(RMAX); rb2 = alloc(RMAX); rb3 = alloc(RMAX); rb4 = alloc(RMAX); rb5 = alloc(RMAX); rb6 = alloc(RMAX); rb7 = alloc(RMAX);
+DMAX = ceil(srate*0.013) + 4; dwp = 0;
+db0 = alloc(DMAX); db1 = alloc(DMAX); db2_ = alloc(DMAX); db3 = alloc(DMAX);
+RL = alloc(8); RDL = alloc(4);
+// Reverb line lengths (ms) and input diffusers (ms) for Room, Hall, Plate.
+RT = alloc(24); RDT = alloc(12);
+function set8(b, a0,a1,a2,a3,a4,a5,a6,a7) ( b[0]=a0; b[1]=a1; b[2]=a2; b[3]=a3; b[4]=a4; b[5]=a5; b[6]=a6; b[7]=a7; );
+function set4(b, a0,a1,a2,a3) ( b[0]=a0; b[1]=a1; b[2]=a2; b[3]=a3; );
+set8(RT,      11.3, 13.7, 17.1, 19.9, 23.3, 27.1, 31.7, 37.3);
+set8(RT + 8,  37.1, 43.9, 51.7, 59.3, 67.1, 73.9, 83.3, 97.1);
+set8(RT + 16, 17.3, 21.1, 24.7, 29.3, 33.1, 37.9, 41.3, 47.9);
+set4(RDT,     1.3, 2.1, 3.7, 5.3);
+set4(RDT + 4, 3.1, 4.7, 7.3, 11.3);
+set4(RDT + 8, 2.3, 3.9, 6.1, 8.9);
+RDG = 0.6;
+// Wet gain per type at 2.2 s decay, matched (by simulation) to the energy of the web app's
+// normalised convolution reverb; the match scales with decay^0.2.
+RK0 = 0.1549; RK1 = 0.2099; RK2 = 0.1419;
+
+/* ---------- presets (generated) ---------- */
+NV = 73; NP = 33;
+function apply_vals(b) ( ph_pos = b[0]; gate_on = b[1]; gate_threshold = b[2]; gate_release = b[3]; comp_on = b[4]; comp_sustain = b[5]; comp_attack = b[6]; comp_level = b[7]; wah_on = b[8]; wah_mode = b[9]; wah_sens = b[10]; wah_pos = b[11]; wah_reso = b[12]; od_on = b[13]; od_drive = b[14]; od_tone = b[15]; od_level = b[16]; dist_on = b[17]; dist_mode = b[18]; dist_gain = b[19]; dist_tone = b[20]; dist_level = b[21]; amp_on = b[22]; amp_channel = b[23]; amp_gain = b[24]; amp_bass = b[25]; amp_mid = b[26]; amp_treble = b[27]; amp_presence = b[28]; amp_master = b[29]; cab_on = b[30]; cab_type = b[31]; cab_mic = b[32]; cab_body = b[33]; cab_level = b[34]; eq_on = b[35]; eq_b100 = b[36]; eq_b400 = b[37]; eq_b1k = b[38]; eq_b2k5 = b[39]; eq_b6k = b[40]; eq_level = b[41]; phaser_on = b[42]; phaser_stages = b[43]; phaser_rate = b[44]; phaser_depth = b[45]; phaser_fb = b[46]; chorus_on = b[47]; chorus_rate = b[48]; chorus_depth = b[49]; chorus_mix = b[50]; trem_on = b[51]; trem_wave = b[52]; trem_rate = b[53]; trem_depth = b[54]; delay_on = b[55]; delay_mode = b[56]; delay_time = b[57]; delay_feedback = b[58]; delay_tone = b[59]; delay_mix = b[60]; reverb_on = b[61]; reverb_type = b[62]; reverb_decay = b[63]; reverb_pre = b[64]; reverb_tone = b[65]; reverb_mix = b[66]; meow_on = b[67]; meow_voice = b[68]; meow_sens = b[69]; meow_time = b[70]; meow_bend = b[71]; meow_level = b[72]; );
+function save_vals(b) ( b[0] = ph_pos; b[1] = gate_on; b[2] = gate_threshold; b[3] = gate_release; b[4] = comp_on; b[5] = comp_sustain; b[6] = comp_attack; b[7] = comp_level; b[8] = wah_on; b[9] = wah_mode; b[10] = wah_sens; b[11] = wah_pos; b[12] = wah_reso; b[13] = od_on; b[14] = od_drive; b[15] = od_tone; b[16] = od_level; b[17] = dist_on; b[18] = dist_mode; b[19] = dist_gain; b[20] = dist_tone; b[21] = dist_level; b[22] = amp_on; b[23] = amp_channel; b[24] = amp_gain; b[25] = amp_bass; b[26] = amp_mid; b[27] = amp_treble; b[28] = amp_presence; b[29] = amp_master; b[30] = cab_on; b[31] = cab_type; b[32] = cab_mic; b[33] = cab_body; b[34] = cab_level; b[35] = eq_on; b[36] = eq_b100; b[37] = eq_b400; b[38] = eq_b1k; b[39] = eq_b2k5; b[40] = eq_b6k; b[41] = eq_level; b[42] = phaser_on; b[43] = phaser_stages; b[44] = phaser_rate; b[45] = phaser_depth; b[46] = phaser_fb; b[47] = chorus_on; b[48] = chorus_rate; b[49] = chorus_depth; b[50] = chorus_mix; b[51] = trem_on; b[52] = trem_wave; b[53] = trem_rate; b[54] = trem_depth; b[55] = delay_on; b[56] = delay_mode; b[57] = delay_time; b[58] = delay_feedback; b[59] = delay_tone; b[60] = delay_mix; b[61] = reverb_on; b[62] = reverb_type; b[63] = reverb_decay; b[64] = reverb_pre; b[65] = reverb_tone; b[66] = reverb_mix; b[67] = meow_on; b[68] = meow_voice; b[69] = meow_sens; b[70] = meow_time; b[71] = meow_bend; b[72] = meow_level; );
+function same_vals(b) ( ph_pos == b[0] && gate_on == b[1] && gate_threshold == b[2] && gate_release == b[3] && comp_on == b[4] && comp_sustain == b[5] && comp_attack == b[6] && comp_level == b[7] && wah_on == b[8] && wah_mode == b[9] && wah_sens == b[10] && wah_pos == b[11] && wah_reso == b[12] && od_on == b[13] && od_drive == b[14] && od_tone == b[15] && od_level == b[16] && dist_on == b[17] && dist_mode == b[18] && dist_gain == b[19] && dist_tone == b[20] && dist_level == b[21] && amp_on == b[22] && amp_channel == b[23] && amp_gain == b[24] && amp_bass == b[25] && amp_mid == b[26] && amp_treble == b[27] && amp_presence == b[28] && amp_master == b[29] && cab_on == b[30] && cab_type == b[31] && cab_mic == b[32] && cab_body == b[33] && cab_level == b[34] && eq_on == b[35] && eq_b100 == b[36] && eq_b400 == b[37] && eq_b1k == b[38] && eq_b2k5 == b[39] && eq_b6k == b[40] && eq_level == b[41] && phaser_on == b[42] && phaser_stages == b[43] && phaser_rate == b[44] && phaser_depth == b[45] && phaser_fb == b[46] && chorus_on == b[47] && chorus_rate == b[48] && chorus_depth == b[49] && chorus_mix == b[50] && trem_on == b[51] && trem_wave == b[52] && trem_rate == b[53] && trem_depth == b[54] && delay_on == b[55] && delay_mode == b[56] && delay_time == b[57] && delay_feedback == b[58] && delay_tone == b[59] && delay_mix == b[60] && reverb_on == b[61] && reverb_type == b[62] && reverb_decay == b[63] && reverb_pre == b[64] && reverb_tone == b[65] && reverb_mix == b[66] && meow_on == b[67] && meow_voice == b[68] && meow_sens == b[69] && meow_time == b[70] && meow_bend == b[71] && meow_level == b[72]; );
+function fill_presets() local(p) (
+  p = PT;
+  // 1. Clean trong
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 4; p += 1; p[0] = 12; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 0.7; p += 1; p[0] = 5; p += 1; p[0] = 40; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 420; p += 1; p[0] = 25; p += 1; p[0] = 6; p += 1; p[0] = 18; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 2.6; p += 1; p[0] = 25; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 2. Crunch blues
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 5.5; p += 1; p[0] = 7; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.4; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 3. Rock rhythm
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -62; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 12; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 4. Lead solo
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -64; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 9; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 450; p += 1; p[0] = 35; p += 1; p[0] = 5; p += 1; p[0] = 25; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 2.5; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 22; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 5. Metal
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -52; p += 1; p[0] = 80; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 7; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 8; p += 1; p[0] = 6.5; p += 1; p[0] = 3.5; p += 1; p[0] = 6.5; p += 1; p[0] = 7; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = -3; p += 1; p[0] = 0; p += 1; p[0] = 2; p += 1; p[0] = -2; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 6. Ambient
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 2.5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 0.3; p += 1; p[0] = 7; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 620; p += 1; p[0] = 55; p += 1; p[0] = 4; p += 1; p[0] = 35; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6.5; p += 1; p[0] = 60; p += 1; p[0] = 5; p += 1; p[0] = 45; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 7. Funk wah
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 3; p += 1; p[0] = 3; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 12; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 8. Fuzz 60s
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 1.8; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 9. Phaser 70s
+  p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5.5; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0.4; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 15; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 10. Jazz ấm
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3.5; p += 1; p[0] = 6.5; p += 1; p[0] = 5.5; p += 1; p[0] = 3.5; p += 1; p[0] = 3.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 6.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.6; p += 1; p[0] = 15; p += 1; p[0] = 4; p += 1; p[0] = 18; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 11. Country slapback
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 2; p += 1; p[0] = 2; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3.5; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 7; p += 1; p[0] = 4.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 110; p += 1; p[0] = 8; p += 1; p[0] = 6.5; p += 1; p[0] = 28; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 12. Surf rung
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 7.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6.5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 2.8; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 42; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 13. Pop clean sáng
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3; p += 1; p[0] = 4.5; p += 1; p[0] = 4.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 4.5; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -3; p += 1; p[0] = -2; p += 1; p[0] = 0; p += 1; p[0] = 1.5; p += 1; p[0] = 3; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 1.8; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 14. Classic rock 70s
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5.5; p += 1; p[0] = 6.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 5.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 1.6; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 14; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 15. Grunge 90s
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 7.5; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 6.5; p += 1; p[0] = 4; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 4.5; p += 1; p[0] = 6.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.6; p += 1; p[0] = 4; p += 1; p[0] = 35; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 16. Pop punk
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -58; p += 1; p[0] = 100; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5.5; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 17. Lead blues hát
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 4; p += 1; p[0] = 15; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 4.5; p += 1; p[0] = 5.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 22; p += 1; p[0] = 4.5; p += 1; p[0] = 16; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 18. Lead ballad
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -66; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 0.5; p += 1; p[0] = 3; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 520; p += 1; p[0] = 40; p += 1; p[0] = 4.5; p += 1; p[0] = 28; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 3.5; p += 1; p[0] = 30; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 19. Wah cố định
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -64; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 6.5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5.5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 18; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 20. Thrash 80s
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -50; p += 1; p[0] = 60; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 6.5; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 7.5; p += 1; p[0] = 6; p += 1; p[0] = 3; p += 1; p[0] = 7; p += 1; p[0] = 7; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5.5; p += 1; p[0] = 6.5; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = -5; p += 1; p[0] = 0; p += 1; p[0] = 3; p += 1; p[0] = -1; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 21. Modern djent
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -48; p += 1; p[0] = 40; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 7.5; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 7; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 7.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -2; p += 1; p[0] = -3; p += 1; p[0] = 1; p += 1; p[0] = 2.5; p += 1; p[0] = -3; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 22. Doom / stoner
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -60; p += 1; p[0] = 200; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 8; p += 1; p[0] = 3.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 7.5; p += 1; p[0] = 5.5; p += 1; p[0] = 4; p += 1; p[0] = 4; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 3.5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.4; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 12; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 23. Delay chấm dôi
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 4; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 3.5; p += 1; p[0] = 4.5; p += 1; p[0] = 5.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 375; p += 1; p[0] = 38; p += 1; p[0] = 6.5; p += 1; p[0] = 42; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 2.6; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 22; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 24. Shoegaze
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6.5; p += 1; p[0] = 4; p += 1; p[0] = 5.5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 4; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 0.4; p += 1; p[0] = 8; p += 1; p[0] = 55; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 480; p += 1; p[0] = 50; p += 1; p[0] = 3.5; p += 1; p[0] = 35; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 40; p += 1; p[0] = 4; p += 1; p[0] = 55; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 25. Pad vô tận
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 2.5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 4.5; p += 1; p[0] = 4; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 1; p += 1; p[0] = 0.2; p += 1; p[0] = 6; p += 1; p[0] = 45; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 900; p += 1; p[0] = 70; p += 1; p[0] = 3; p += 1; p[0] = 40; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 8; p += 1; p[0] = 80; p += 1; p[0] = 4; p += 1; p[0] = 65; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 26. Tremolo 60s
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 7; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 27. Rung vuông
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 4; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 4.5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 8; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 280; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 18; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 25; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 28. Radio cũ (lo-fi)
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 4; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3; p += 1; p[0] = 3; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -12; p += 1; p[0] = 2; p += 1; p[0] = 7; p += 1; p[0] = 3; p += 1; p[0] = -12; p += 1; p[0] = 3; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0.6; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 10; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 29. Lead solo cơ bản
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 15; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 5.5; p += 1; p[0] = 8.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 7; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 3; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 375; p += 1; p[0] = 35; p += 1; p[0] = 5.2; p += 1; p[0] = 25; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 2.2; p += 1; p[0] = 25; p += 1; p[0] = 5; p += 1; p[0] = 20; p += 1; p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 450; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1;
+  // 30. Mèo con
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 3.5; p += 1; p[0] = 4.5; p += 1; p[0] = 5.5; p += 1; p[0] = 6.5; p += 1; p[0] = 6; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 4.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.2; p += 1; p[0] = 10; p += 1; p[0] = 6; p += 1; p[0] = 18; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 7; p += 1; p[0] = 320; p += 1; p[0] = 5; p += 1; p[0] = -2; p += 1;
+  // 31. Mèo nhà đòi ăn
+  p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 3; p += 1; p[0] = 5.5; p += 1; p[0] = 7; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 300; p += 1; p[0] = 18; p += 1; p[0] = 5; p += 1; p[0] = 14; p += 1; p[0] = 1; p += 1; p[0] = 0; p += 1; p[0] = 1.4; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 16; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 520; p += 1; p[0] = 4; p += 1; p[0] = -1; p += 1;
+  // 32. Mèo hoang gào đêm
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -64; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 6; p += 1; p[0] = 9; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 6; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 6.5; p += 1; p[0] = 5; p += 1; p[0] = 6.5; p += 1; p[0] = 5.5; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 480; p += 1; p[0] = 40; p += 1; p[0] = 4.5; p += 1; p[0] = 26; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 3.2; p += 1; p[0] = 30; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 6; p += 1; p[0] = 1100; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1;
+  // 33. Mèo cãi nhau
+  p[0] = 0; p += 1; p[0] = 1; p += 1; p[0] = -60; p += 1; p[0] = 150; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 8; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 5; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 0; p += 1; p[0] = 4; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 7; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 5; p += 1; p[0] = 5.5; p += 1; p[0] = 6; p += 1; p[0] = 5.5; p += 1; p[0] = 5; p += 1; p[0] = 6; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 5.5; p += 1; p[0] = 5.5; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 0.5; p += 1; p[0] = 7; p += 1; p[0] = 4; p += 1; p[0] = 0; p += 1; p[0] = 0.8; p += 1; p[0] = 5; p += 1; p[0] = 50; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 4.5; p += 1; p[0] = 6; p += 1; p[0] = 0; p += 1; p[0] = 0; p += 1; p[0] = 380; p += 1; p[0] = 35; p += 1; p[0] = 6; p += 1; p[0] = 30; p += 1; p[0] = 1; p += 1; p[0] = 2; p += 1; p[0] = 1.2; p += 1; p[0] = 20; p += 1; p[0] = 6; p += 1; p[0] = 15; p += 1; p[0] = 1; p += 1; p[0] = 1; p += 1; p[0] = 9; p += 1; p[0] = 200; p += 1; p[0] = 9; p += 1; p[0] = 1; p += 1;
+);
+
+/* ---------- parameters -> coefficients ---------- */
+function upd() local(c, t, cutoff, f, f0)
+(
+  in_g = db2(in_db); out_g = db2(out_db);
+  // Gate
+  gate.env.bq_coef(LP, 4/(2*$pi*(gate_release/1000)), 0.5, 0);
+  gate.sm.bq_coef(LP, 80, 0.5, 0);
+  k_gate = 1/db2(gate_threshold);
+  // Comp
+  comp.env.bq_coef(LP, 1/(2*$pi*(comp_attack/1000)*2), 0.5, 0);
+  k_comp = 1/db2(-12 - comp_sustain*4);
+  k_cslope = 1/(2 + comp_sustain*1.2) - 1;
+  k_cmk = db2(comp_level + comp_sustain*1.2 + max(0, comp_sustain - 5)*1.2);
+  // Wah
+  wah.env.bq_coef(LP, 9, 0.5, 0);
+  k_wbase = 350*pow(2300/350, wah_pos/10);
+  k_wsens = wah_mode < 0.5 ? (wah_sens/10)*16000 : 0;
+  k_wq = 2 + wah_reso*0.9;
+  // Overdrive
+  od.hp.bq_coef(HP, 160, 0.6, 0); od.hump.bq_coef(PK, 720, 0.8, 6); od.dc.bq_coef(HP, 25, 0.7, 0);
+  od.tone.bq_coef(LP, 700*pow(10, od_tone/10), 0.55, 0);
+  k_odpre = 2*pow(60, od_drive/10); k_odout = db2((od_level - 6)*4 - 19);
+  // Distortion / Fuzz
+  dist.hp.bq_coef(HP, dist_mode > 0.5 ? 40 : 100, 0.7, 0); dist.dc.bq_coef(HP, 25, 0.7, 0);
+  dist.tone.bq_coef(LP, 500*pow(14, dist_tone/10), 0.6, 0); dist.fizz.bq_coef(LP, 7500, 0.7, 0);
+  k_dpre = dist_mode > 0.5 ? 8*pow(60, dist_gain/10) : 4*pow(80, dist_gain/10);
+  k_dout = db2((dist_level - 5)*3 - 23);
+  // Amp
+  c = floor(amp_channel + 0.5);
+  k_ag1 = c == 0 ? pow(7, amp_gain/10) : c == 1 ? 2*pow(15, amp_gain/10) : 6*pow(30, amp_gain/10);
+  k_ag2 = c == 0 ? 0.6 : c == 1 ? 2 : 5;
+  k_atr = c == 0 ? 0.63 : c == 1 ? 0.122 : 0.068;
+  amp.hp.bq_coef(HP, 70, 0.7, 0); amp.br.bq_coef(HS, 2500, 0, c == 0 ? 4 : c == 1 ? 2 : 0);
+  amp.dc.bq_coef(HP, 30, 0.7, 0); amp.inter.bq_coef(LP, 7000, 0.6, 0); amp.tight.bq_coef(HP, c == 0 ? 60 : c == 1 ? 90 : 140, 0.6, 0);
+  amp.bass.bq_coef(LS, 110, 0, (amp_bass - 5)*2.6); amp.mid.bq_coef(PK, 650, 0.7, (amp_mid - 5)*2.6);
+  amp.treb.bq_coef(HS, 2600, 0, (amp_treble - 5)*2.6); amp.pres.bq_coef(HS, 4500, 0, (amp_presence - 5)*2);
+  k_avol = db2((amp_master - 6)*3);
+  // Cab
+  t = floor(cab_type + 0.5);
+  cutoff = (t == 0 ? 6200 : t == 1 ? 5600 : 4800)*(0.65 + cab_mic*0.07);
+  cab.hp.bq_coef(HP, t == 0 ? 95 : t == 1 ? 80 : 68, 0.8, 0);
+  cab.res.bq_coef(PK, t == 0 ? 135 : t == 1 ? 115 : 100, 1.4, cab_body*0.9);
+  cab.sc.bq_coef(PK, 450, 1, t == 0 ? -2 : t == 1 ? -3 : -4.5);
+  cab.pres.bq_coef(PK, 2000 + cab_mic*120, 1.3, 0.5 + cab_mic*0.6);
+  cab.l1.bq_coef(LP, cutoff, 0.75, 0); cab.l2.bq_coef(LP, cutoff, 0.55, 0);
+  k_cab = db2(cab_level - 2);
+  // Mèo (cat voice)
+  mw.env.bq_coef(LP, 10, 0.5, 0);
+  k_mrel = 1 - exp(-1/((meow_time/1000/2.2)*srate));
+  t = floor(meow_voice + 0.5);
+  k_msize = t == 0 ? 1.35 : t == 1 ? 1.1 : 0.82;
+  mw.f3.bq_coef(BP, 2900*k_msize, 5, 0);
+  k_msens = 4*pow(30, meow_sens/10);
+  k_mbend = (meow_bend/10)*0.012*srate;
+  k_mout = 5.5*db2(meow_level);
+  // EQ
+  eq.f1.bq_coef(LS, 100, 1, eq_b100); eq.f2.bq_coef(PK, 400, 1, eq_b400); eq.f3.bq_coef(PK, 1000, 1, eq_b1k);
+  eq.f4.bq_coef(PK, 2500, 1, eq_b2k5); eq.f5.bq_coef(HS, 6000, 1, eq_b6k); k_eq = db2(eq_level);
+  // Phaser
+  k_phq = 0.5 + phaser_fb*0.25; k_phinc = 2*$pi*phaser_rate/srate;
+  // Chorus
+  chs.tone.bq_coef(LP, 6500, 0.6, 0);
+  k_chd = (chorus_depth/10)*0.004; k_chinc = 2*$pi*chorus_rate/srate; k_chw = chorus_mix/100; k_chdry = 1 - k_chw*0.5;
+  // Tremolo
+  trs.sm.bq_coef(LP, 40, 0.5, 0); k_trd = trem_depth/10; k_trinc = 2*$pi*trem_rate/srate;
+  // Delay
+  k_dlt = delay_time/1000*srate; k_dlfb = delay_feedback/100; k_dlmix = delay_mix/100;
+  f = 1200*pow(10, delay_tone/10);
+  dls.ta.bq_coef(LP, f, 0.5, 0); dls.tb.bq_coef(LP, f, 0.5, 0); dls.ha.bq_coef(HP, 90, 0.5, 0); dls.hb.bq_coef(HP, 90, 0.5, 0);
+  // Reverb: feedback delay network standing in for the web app's generated impulse response
+  t = floor(reverb_type + 0.5);
+  rvs.hp.bq_coef(HP, 140, 0.6, 0);
+  k_rpre = max(1, reverb_pre/1000*srate);
+  c = 0; loop(8, RL[c] = floor(RT[t*8 + c]*srate/1000); c += 1;);
+  c = 0; loop(4, RDL[c] = max(1, floor(RDT[t*4 + c]*srate/1000)); c += 1;);
+  rl0 = RL[0]; rl1 = RL[1]; rl2 = RL[2]; rl3 = RL[3]; rl4 = RL[4]; rl5 = RL[5]; rl6 = RL[6]; rl7 = RL[7];
+  f = -3/(srate*reverb_decay);
+  rg0 = pow(10, rl0*f); rg1 = pow(10, rl1*f); rg2 = pow(10, rl2*f); rg3 = pow(10, rl3*f);
+  rg4 = pow(10, rl4*f); rg5 = pow(10, rl5*f); rg6 = pow(10, rl6*f); rg7 = pow(10, rl7*f);
+  rd0 = RDL[0]; rd1 = RDL[1]; rd2 = RDL[2]; rd3 = RDL[3];
+  RDG = t == 0 ? 0.6 : t == 1 ? 0.65 : 0.72;
+  f0 = 1500 + reverb_tone*1100 + (t == 2 ? 2500 : 0);
+  k_rdamp = 1 - exp(-2*$pi*min(f0*(t == 2 ? 4 : 1.9), srate*0.45)/srate);
+  k_rout = 1 - exp(-2*$pi*min(f0, srate*0.45)/srate);
+  k_rwet = reverb_mix/100*2.2*(t == 0 ? RK0 : t == 1 ? RK1 : RK2)*pow(reverb_decay/2.2, 0.2);
+);
+
+/* ---------- the phaser can sit early or late in the chain ---------- */
+function do_phaser(x) local(v, f, w)
+(
+  phs.s += (phaser_on - phs.s)*kon;
+  phs.s > 0.0001 ? (
+    phs.cnt <= 0 ? (
+      v = clamp(sin(phs.ph)*phaser_depth/10, -1, 1);
+      f = 700*pow(2, 2.4*v);
+      phs.a1.bq_coef(AP, f, k_phq, 0); phs.a2.bq_coef(AP, f, k_phq, 0);
+      phs.a3.bq_coef(AP, f, k_phq, 0); phs.a4.bq_coef(AP, f, k_phq, 0);
+      phs.cnt = 16;
+    );
+    phs.cnt -= 1;
+    phs.ph += k_phinc; phs.ph >= 2*$pi ? phs.ph -= 2*$pi;
+    w = phs.a2.bq(phs.a1.bq(x));
+    phaser_stages > 0.5 ? w = phs.a4.bq(phs.a3.bq(w));
+    x = x*(1 - phs.s) + phs.s*(0.62*x + 0.62*w);
+  );
+  x;
+);
+
+kon = 1 - exp(-1/(0.008*srate));   // 8 ms on/off crossfade
+ksm = 1 - exp(-1/(0.02*srate));    // 20 ms level smoothing
+kdt = 1 - exp(-1/(0.06*srate));    // 60 ms delay-time glide
+fill_presets();
+upd();
+ig = in_g; og = out_g; dts = k_dlt;
+cur_preset = preset;
+save_vals(SNAP);
+
+@slider
+preset != cur_preset ? (
+  // A preset was picked: load it.
+  preset >= 1 ? ( apply_vals(PT + (preset - 1)*NV); sliderchange(-1); );
+  cur_preset = preset;
+  save_vals(SNAP);
+) : preset >= 1 && !same_vals(SNAP) ? (
+  // A knob moved away from the preset: show "custom".
+  preset = 0; cur_preset = 0; sliderchange(-1);
+);
+upd();
+
+@sample
+x = in_ch == 1 ? spl0 : in_ch == 2 ? spl1 : 0.5*(spl0 + spl1);
+ig += (in_g - ig)*ksm;
+x *= ig;
+xin = x;
+
+// Gate
+gate.s += (gate_on - gate.s)*kon;
+gate.s > 0.0001 ? (
+  e = gate.env.bq(abs(x));
+  t = (clamp(e*k_gate, -4, 4) - 0.5)/0.5;
+  t = t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3 - 2*t);
+  t = gate.sm.bq(t);
+  x = x*(1 - gate.s) + gate.s*x*t;
+);
+// Comp
+comp.s += (comp_on - comp.s)*kon;
+comp.s > 0.0001 ? (
+  e = clamp(comp.env.bq(abs(x))*k_comp, -64, 64);
+  d = 20*log10(max(abs(e), 0.000001));
+  g = d <= -3 ? 1 : d >= 3 ? db2(k_cslope*d) : (z = d + 3; db2(k_cslope*z*z/12));
+  x = x*(1 - comp.s) + comp.s*x*g*k_cmk;
+);
+ph_pos > 0.5 ? x = do_phaser(x);
+// Wah
+wah.s += (wah_on - wah.s)*kon;
+wah.s > 0.0001 ? (
+  e = wah.env.bq(abs(x));
+  wah.cnt <= 0 ? ( wah.bp.bq_coef(BP, k_wbase + e*k_wsens, k_wq, 0); wah.cnt = 8; );
+  wah.cnt -= 1;
+  x = x*(1 - wah.s) + wah.s*wah.bp.bq(x)*4;
+);
+// Overdrive: the clean signal is mixed back in, like the classic circuit
+od.s += (od_on - od.s)*kon;
+od.s > 0.0001 ? (
+  y = od.hump.bq(od.hp.bq(x));
+  y *= k_odpre;
+  y = od.dc.bq(quality > 0.5 ? od.os.os(y, 0, 60) : shp(0, clamp(y, -60, 60))) + 0.6*x;
+  y = od.tone.bq(y)*k_odout;
+  x = x*(1 - od.s) + od.s*y;
+);
+// Distortion / Fuzz
+dist.s += (dist_on - dist.s)*kon;
+dist.s > 0.0001 ? (
+  y = dist.hp.bq(x)*k_dpre; t = dist_mode > 0.5 ? 2 : 1;
+  y = quality > 0.5 ? dist.os.os(y, t, 120) : shp(t, clamp(y, -120, 120));
+  y = dist.fizz.bq(dist.tone.bq(dist.dc.bq(y)))*k_dout;
+  x = x*(1 - dist.s) + dist.s*y;
+);
+// Amp: two tube-like stages, tone stack, saturating power stage
+amp.s += (amp_on - amp.s)*kon;
+amp.s > 0.0001 ? (
+  y = amp.br.bq(amp.hp.bq(x));
+  y *= k_ag1;
+  y = quality > 0.5 ? amp.o1.os(y, 3, 200) : shp(3, clamp(y, -200, 200));
+  y = amp.tight.bq(amp.inter.bq(amp.dc.bq(y)));
+  y *= k_ag2;
+  y = quality > 0.5 ? amp.o2.os(y, 4, 20) : th(clamp(y, -20, 20));
+  y = amp.treb.bq(amp.mid.bq(amp.bass.bq(y)));
+  y = th(y*0.9); // gentle power stage: no oversampling needed
+  y = amp.pres.bq(y)*k_atr*k_avol;
+  x = x*(1 - amp.s) + amp.s*y;
+);
+// Cab
+cab.s += (cab_on - cab.s)*kon;
+cab.s > 0.0001 ? (
+  y = cab.sc.bq(cab.res.bq(cab.hp.bq(x)));
+  y = cab.l2.bq(cab.l1.bq(cab.pres.bq(y)))*k_cab;
+  x = x*(1 - cab.s) + cab.s*y;
+);
+// Mèo (cat voice, hears the guitar at the chain input)
+mw.s += (meow_on - mw.s)*kon;
+mw.s > 0.0001 ? (
+  e = mw.env.bq(abs(xin));
+  mw.slow += (e - mw.slow)*k_mrel + DN;
+  c = clamp((e - mw.slow)*k_msens, 0, 1);
+  mw.cnt <= 0 ? (
+    mw.f1.bq_coef(BP, meow_f(c, 1)*k_msize, 5, 0);
+    mw.f2.bq_coef(BP, meow_f(c, 2)*k_msize, 7, 0);
+    mw.cnt = 8;
+  );
+  mw.cnt -= 1;
+  mwDl.dl_write(x);
+  xd = mwDl.dl_read0(c*k_mbend);
+  o = min(1, c/0.3);
+  g = 0.3 + 0.7*o*o*(3 - 2*o);
+  y = (mw.f1.bq(xd) + 0.7*mw.f2.bq(xd) + 0.25*mw.f3.bq(xd))*g*k_mout;
+  x = x*(1 - mw.s) + mw.s*y;
+);
+// EQ
+eq.s += (eq_on - eq.s)*kon;
+eq.s > 0.0001 ? (
+  y = eq.f5.bq(eq.f4.bq(eq.f3.bq(eq.f2.bq(eq.f1.bq(x)))))*k_eq;
+  x = x*(1 - eq.s) + eq.s*y;
+);
+ph_pos <= 0.5 ? x = do_phaser(x);
+
+// From here on the signal is stereo.
+L = x; R = x;
+// Chorus
+chs.s += (chorus_on - chs.s)*kon;
+chs.s > 0.0001 ? (
+  m = chs.tone.bq(x);
+  v = sin(chs.ph); chs.ph += k_chinc; chs.ph >= 2*$pi ? chs.ph -= 2*$pi;
+  wl = chL.dl_read((0.011 + v*k_chd)*srate); chL.dl_write(m);
+  wr = chR.dl_read((0.014 - v*k_chd)*srate); chR.dl_write(m);
+  L = x*(1 - chs.s) + chs.s*(x*k_chdry + wl*k_chw);
+  R = x*(1 - chs.s) + chs.s*(x*k_chdry + wr*k_chw);
+);
+// Tremolo
+trs.s += (trem_on - trs.s)*kon;
+trs.s > 0.0001 ? (
+  v = sin(trs.ph); trem_wave > 0.5 ? v = (v >= 0 ? 1 : -1);
+  trs.ph += k_trinc; trs.ph >= 2*$pi ? trs.ph -= 2*$pi;
+  g = trs.sm.bq(v)*k_trd/2 + 1 - k_trd/2;
+  g = 1 - trs.s + trs.s*g;
+  L *= g; R *= g;
+);
+// Delay (tails ring out when switched off; skipped once off and silent)
+dls.s += (delay_on - dls.s)*kon;
+dts += (k_dlt - dts)*kdt;
+delay_on > 0.5 || dls.s > 0.0001 || dl_tail > 0.00001 ? (
+  m = 0.5*(L + R)*dls.s;
+  oa = dA.dl_read(dts); ob = dB.dl_read(dts);
+  delay_mode < 0.5 ? (
+    dA.dl_write(m + dls.ha.bq(dls.ta.bq(oa))*k_dlfb + DN); dB.dl_write(0);
+    L += oa*k_dlmix; R += oa*k_dlmix;
+  ) : (
+    fa = dls.ha.bq(dls.ta.bq(oa))*k_dlfb;
+    dA.dl_write(m + dls.hb.bq(dls.tb.bq(ob))*k_dlfb + DN); dB.dl_write(fa + DN);
+    L += oa*k_dlmix; R += ob*k_dlmix;
+  );
+  dl_tail = max(abs(oa) + abs(ob) + abs(m), dl_tail*0.9999);
+);
+// Reverb: feedback delay network (tails ring out when switched off; skipped once off and silent)
+rvs.s += (reverb_on - rvs.s)*kon;
+reverb_on > 0.5 || rvs.s > 0.0001 || rv_tail > 0.00001 ? (
+  m = rvp.dl_read(k_rpre); rvp.dl_write(rvs.hp.bq(0.5*(L + R)*rvs.s) + DN);
+  // input diffusion: 4 all-passes
+  ri = dwp - rd0; ri < 0 ? ri += DMAX; z = db0[ri]; w = m + RDG*z; m = z - RDG*w; db0[dwp] = w;
+  ri = dwp - rd1; ri < 0 ? ri += DMAX; z = db1[ri]; w = m + RDG*z; m = z - RDG*w; db1[dwp] = w;
+  ri = dwp - rd2; ri < 0 ? ri += DMAX; z = db2_[ri]; w = m + RDG*z; m = z - RDG*w; db2_[dwp] = w;
+  ri = dwp - rd3; ri < 0 ? ri += DMAX; z = db3[ri]; w = m + RDG*z; m = z - RDG*w; db3[dwp] = w;
+  dwp += 1; dwp >= DMAX ? dwp = 0;
+  // 8 damped lines
+  ri = rwp - rl0; ri < 0 ? ri += RMAX; rs0 += k_rdamp*(rb0[ri] - rs0) + DN;
+  ri = rwp - rl1; ri < 0 ? ri += RMAX; rs1 += k_rdamp*(rb1[ri] - rs1) - DN;
+  ri = rwp - rl2; ri < 0 ? ri += RMAX; rs2 += k_rdamp*(rb2[ri] - rs2);
+  ri = rwp - rl3; ri < 0 ? ri += RMAX; rs3 += k_rdamp*(rb3[ri] - rs3);
+  ri = rwp - rl4; ri < 0 ? ri += RMAX; rs4 += k_rdamp*(rb4[ri] - rs4);
+  ri = rwp - rl5; ri < 0 ? ri += RMAX; rs5 += k_rdamp*(rb5[ri] - rs5);
+  ri = rwp - rl6; ri < 0 ? ri += RMAX; rs6 += k_rdamp*(rb6[ri] - rs6);
+  ri = rwp - rl7; ri < 0 ? ri += RMAX; rs7 += k_rdamp*(rb7[ri] - rs7);
+  // 8x8 Hadamard mix of the decayed lines
+  ha0 = rs0*rg0 + rs1*rg1; ha1 = rs0*rg0 - rs1*rg1; ha2 = rs2*rg2 + rs3*rg3; ha3 = rs2*rg2 - rs3*rg3;
+  ha4 = rs4*rg4 + rs5*rg5; ha5 = rs4*rg4 - rs5*rg5; ha6 = rs6*rg6 + rs7*rg7; ha7 = rs6*rg6 - rs7*rg7;
+  hb0 = ha0 + ha2; hb2 = ha0 - ha2; hb1 = ha1 + ha3; hb3 = ha1 - ha3;
+  hb4 = ha4 + ha6; hb6 = ha4 - ha6; hb5 = ha5 + ha7; hb7 = ha5 - ha7;
+  rb0[rwp] = (hb0 + hb4)*0.35355339 + m; rb4[rwp] = (hb0 - hb4)*0.35355339 - m;
+  rb1[rwp] = (hb1 + hb5)*0.35355339 - m; rb5[rwp] = (hb1 - hb5)*0.35355339 + m;
+  rb2[rwp] = (hb2 + hb6)*0.35355339 + m; rb6[rwp] = (hb2 - hb6)*0.35355339 - m;
+  rb3[rwp] = (hb3 + hb7)*0.35355339 - m; rb7[rwp] = (hb3 - hb7)*0.35355339 + m;
+  rwp += 1; rwp >= RMAX ? rwp = 0;
+  rvo.l += DN + k_rout*(rs0 - rs2 + rs4 - rs6 - rvo.l);
+  rvo.r += DN + k_rout*(rs1 - rs3 + rs5 - rs7 - rvo.r);
+  L += rvo.l*k_rwet; R += rvo.r*k_rwet;
+  rv_tail = max(abs(rvo.l) + abs(rvo.r) + abs(m), rv_tail*0.9999);
+);
+
+// Master and safety clipper
+og += (out_g - og)*ksm;
+spl0 = sclip(L*og);
+spl1 = sclip(R*og);

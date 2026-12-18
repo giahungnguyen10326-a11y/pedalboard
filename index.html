@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedalboard guitar</title>
+<meta name="claude:search" content="Bộ giả lập effect guitar điện chạy trong trình duyệt: cắm guitar qua sound card và chơi thời gian thực qua chuỗi pedal noise gate, compressor, wah, overdrive, distortion, amp, cabinet, EQ, phaser, chorus, tremolo, delay và reverb. Có tuner, preset, ghi âm và một riff mẫu để thử khi chưa cắm đàn. Giao diện là một pedalboard tối với các stompbox nhiều màu, núm xoay và footswitch, giống multi-effect hay amp sim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top band">
+  <div class="brand">
+    <h1>Pedalboard</h1>
+    <p>Giả lập effect guitar điện, chơi trực tiếp trong trình duyệt</p>
+  </div>
+  <div class="ctl">
+    <div class="seg" id="src" role="group" aria-label="Nguồn tín hiệu">
+      <button type="button" data-src="live">Guitar</button>
+      <button type="button" data-src="file">File</button>
+      <button type="button" data-src="demo">Riff mẫu</button>
+    </div>
+    <div class="ctl" id="liveOpts" hidden>
+      <select id="device" aria-label="Thiết bị thu"><option value="">Thiết bị mặc định</option></select>
+      <select id="channel" aria-label="Kênh vào">
+        <option value="L">Kênh 1 (trái)</option>
+        <option value="R">Kênh 2 (phải)</option>
+        <option value="LR">Trộn 2 kênh</option>
+      </select>
+    </div>
+    <div class="ctl" id="fileOpts" hidden>
+      <label class="btn" for="file">Chọn file…</label>
+      <input type="file" id="file" accept="audio/*" class="vh">
+      <span id="fname" class="mute">Chưa chọn file</span>
+    </div>
+    <button type="button" id="power" class="power" aria-pressed="false"><span class="dot"></span><span id="powerTxt">Bật âm thanh</span></button>
+  </div>
+  <p id="status" class="status" role="status">Chọn nguồn tín hiệu rồi bấm Bật âm thanh.</p>
+</header>
+
+<section class="rack band" aria-label="Điều khiển chung">
+  <div class="mod">
+    <div id="ioIn"></div>
+    <div class="meterbox">
+      <span class="lab">Mức vào</span>
+      <div class="meter" id="mIn"><i></i></div>
+      <span class="hint">Nên nhảy quanh 2/3 thanh, không chạm đỏ</span>
+    </div>
+  </div>
+  <div class="mod tuner" id="tuner">
+    <b id="note" class="note">–</b>
+    <div class="tune">
+      <div class="scale" aria-hidden="true"><i id="needle"></i></div>
+      <div class="row"><span id="freq">Tuner · — Hz</span><span id="cents"></span></div>
+      <label class="chk"><input type="checkbox" id="tmute"> Tắt tiếng khi lên dây</label>
+    </div>
+  </div>
+  <div class="mod presets">
+    <label for="preset" class="lab">Preset <span id="dirty" class="dirty" hidden>· đã chỉnh</span></label>
+    <select id="preset"></select>
+    <div class="row">
+      <button type="button" class="btn sm" id="savePreset">Lưu thành preset…</button>
+      <button type="button" class="btn sm" id="revert" hidden>Hoàn tác</button>
+      <button type="button" class="btn sm" id="delPreset" hidden>Xoá</button>
+    </div>
+    <form id="saveForm" class="row" hidden>
+      <input id="presetName" maxlength="40" placeholder="Tên preset" aria-label="Tên preset" autocomplete="off">
+      <button class="btn sm">Lưu</button>
+      <button type="button" class="btn sm" id="cancelSave">Huỷ</button>
+    </form>
+  </div>
+  <div class="mod">
+    <div id="ioOut"></div>
+    <div class="meterbox">
+      <span class="lab">Mức ra</span>
+      <div class="meter" id="mOut"><i></i></div>
+      <span class="hint">Có bộ giới hạn an toàn ở cuối chuỗi</span>
+    </div>
+  </div>
+</section>
+
+<section class="recbar band" id="recbar" aria-label="Ghi âm">
+  <div class="recctl">
+    <button type="button" id="rec" class="recbtn" aria-pressed="false" title="Phím tắt: R"><span class="rdot"></span><span id="recTxt">Ghi âm</span></button>
+    <span id="recTime" class="rtime" aria-live="off">0:00</span>
+    <label class="chk"><input type="checkbox" id="recDI" checked> Ghi kèm tín hiệu gốc (DI) để phát lại qua pedal</label>
+    <span class="mute">Ghi đúng những gì bạn nghe, ra file WAV. Phím tắt R. Bản ghi mất khi đóng trang, nhớ tải về.</span>
+  </div>
+  <ol id="takes" class="takes" aria-label="Các bản ghi"></ol>
+</section>
+
+<main class="board band" id="board" aria-label="Pedalboard: tín hiệu đi từ trái sang phải, trên xuống dưới"></main>
+
+<section class="help band">
+  <div><h2>Cắm guitar</h2><p>Guitar vào sound card (cổng Hi-Z hoặc Instrument), sound card vào máy qua USB. Chọn Guitar, chọn đúng thiết bị và kênh rồi bật. Nếu tiếng nhỏ, tăng gain trên sound card trước, núm Input sau.</p></div>
+  <div><h2>Đeo tai nghe</h2><p>Dùng tai nghe có dây cắm vào sound card. Loa ngoài để gần micro dễ gây hú; tai nghe Bluetooth trễ hơn 150 ms nên không chơi được.</p></div>
+  <div><h2>Giảm độ trễ</h2><p>Dùng Chrome hoặc Edge, tắt Audio enhancements của Windows, chọn buffer nhỏ trong driver sound card và tắt các ứng dụng âm thanh khác.</p></div>
+  <div><h2>Thao tác</h2><p>Kéo núm lên hoặc xuống để chỉnh, giữ Shift để chỉnh tinh, nhấp đúp để về mặc định. Kéo tên pedal để đổi thứ tự trong chuỗi. Riff mẫu được tổng hợp bằng code.</p></div>
+</section>
+
+<script src="js/effects.js"></script>
+<script src="js/riff.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

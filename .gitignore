@@ -1,0 +1,14 @@
+# Bản thu và file render thử (~96 MB)
+output/
+
+# File biên dịch của plugin CLAP (đưa lên GitHub Releases nếu muốn chia sẻ)
+reaper/clap/build/
+
+# Cấu hình cục bộ của Claude Code
+.claude/
+
+# Rác hệ điều hành / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/

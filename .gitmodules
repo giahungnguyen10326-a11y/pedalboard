@@ -1,0 +1,3 @@
+[submodule "reaper/clap/third_party/clap"]
+	path = reaper/clap/third_party/clap
+	url = https://github.com/free-audio/clap.git
