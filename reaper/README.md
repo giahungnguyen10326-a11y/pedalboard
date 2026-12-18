@@ -7,8 +7,10 @@ Bản plugin của app Pedalboard, chạy trong REAPER, gồm đủ 14 pedal và
 
 ## Cài bản CLAP
 
+Các lệnh trong file này chạy bằng PowerShell, tại thư mục gốc của repo. Repo không kèm sẵn file `Pedalboard.clap` đã biên dịch, nên hãy build trước (xem lệnh `build.bat` bên dưới), rồi mới cài:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File E:\O0987\reaper\clap\install.ps1
+powershell -ExecutionPolicy Bypass -File .\reaper\clap\install.ps1
 ```
 
 Script chép `clap\build\Pedalboard.clap` vào `%LOCALAPPDATA%\Programs\Common\CLAP\`. Nếu REAPER đang mở: **Options → Preferences → Plug-ins → CLAP → Re-scan**. Plugin có tên **Pedalboard (O0987)** trong FX Browser, mục CLAP.
@@ -67,7 +69,7 @@ Các núm theo thang log (thời gian delay, decay reverb, tốc độ LFO...) c
 Build lại (cần Visual Studio Build Tools 2022 và Node):
 
 ```powershell
-E:\O0987\reaper\clap\build.bat
+.\reaper\clap\build.bat
 ```
 
 Lệnh này sinh `clap/params_gen.h` từ `js/effects.js` và `js/presets.js`, rồi biên dịch `clap/pedalboard.cpp` với header CLAP trong `clap/third_party/clap` (free-audio/clap 1.2.11, MIT).
@@ -75,16 +77,18 @@ Lệnh này sinh `clap/params_gen.h` từ `js/effects.js` và `js/presets.js`, r
 ## Cài bản JSFX
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File E:\O0987\reaper\install.ps1
+powershell -ExecutionPolicy Bypass -File .\reaper\install.ps1
 ```
 
 Script chép `Pedalboard.jsfx` vào `%APPDATA%\REAPER\Effects\Pedalboard\`. Nếu REAPER đang mở, bấm F5 trong FX Browser.
 
-## Dùng với M-Audio M-Track Solo
+## Nối sound card
 
-1. **Options → Preferences → Audio → Device**: Audio system chọn **ASIO**, driver **M-Audio M-Track Solo** (cài driver ASIO từ trang M-Audio nếu chưa có). Block size 64–128 samples, 48000 Hz.
+Dùng được với mọi sound card (audio interface) có cổng cắm guitar, thường ghi là **Instrument**, **Inst** hoặc **Hi-Z**. Ví dụ: M-Audio M-Track Solo, Focusrite Scarlett Solo, Behringer UMC22.
+
+1. **Options → Preferences → Audio → Device**: Audio system chọn **ASIO**, driver là driver ASIO của sound card (tải từ trang của hãng nếu chưa có). Sound card không có driver ASIO riêng thì dùng **ASIO4ALL** hoặc **WASAPI**, nhưng độ trễ sẽ cao hơn. Block size 64–128 samples, 48000 Hz.
 2. Tạo track (Ctrl+T). Bấm nút Record arm (chấm đỏ) của track.
-3. Bấm vào ô input của track: **Input: Mono → Input 2** (guitar cắm ở cổng Instrument là Input 2).
+3. Bấm vào ô input của track: **Input: Mono →** chọn đúng cổng đang cắm guitar. Số thứ tự cổng thường in cạnh jack trên sound card. Ví dụ ở M-Track Solo, cổng Instrument là Input 2.
 4. Bật **Record monitoring** (biểu tượng loa cạnh nút arm) để nghe tiếng đã qua effect.
 5. Bấm nút **FX** của track, tìm **Pedalboard**. Nên chọn bản CLAP **Pedalboard (O0987)**.
 6. Chọn preset ở slider đầu tiên. Nếu nghe hai lớp tiếng, hãy tắt direct monitoring trên soundcard.
@@ -110,11 +114,11 @@ Chỉnh bất kỳ núm nào thì preset sẽ chuyển sang "— Tuỳ chỉnh �
 
 ## Chơi trực tiếp không bị rè
 
-- Dùng driver **ASIO** của M-Track Solo, không dùng WASAPI/DirectSound.
+- Dùng driver **ASIO** của hãng sound card. Tránh WASAPI và DirectSound nếu có ASIO.
 - Block size: bắt đầu ở 128 samples. Nếu còn rè thì tăng lên 256. Độ trễ khoảng 5–8 ms, vẫn chơi bình thường.
 - Dùng bản CLAP thay cho JSFX.
 - Chỉnh **Chất lượng tầng méo → Tiết kiệm CPU** nếu máy yếu.
-- Windows: chọn power plan **High performance** và cắm sạc nếu là laptop. Lúc test, CPU của máy này chỉ chạy khoảng 13% hiệu năng danh định (bị bóp xung). Khi đó plugin nào cũng dễ rè.
+- Windows: chọn power plan **High performance** và cắm sạc nếu là laptop. Laptop chạy pin hoặc quá nóng sẽ bị bóp xung CPU, khi đó plugin nào cũng dễ rè.
 - Mỗi khi đổi số trong Preferences, bật/tắt Record monitoring một lần để REAPER áp dụng.
 
 ## Kiểm tra
@@ -137,14 +141,14 @@ Chỉnh bất kỳ núm nào thì preset sẽ chuyển sang "— Tuỳ chỉnh �
 - `drag:x,y,x2,y2`: kéo chuột;
 - `scale:S`: tỉ lệ màn hình, ví dụ `scale:1.5` cho mức 150%.
 
-Mô tả chi tiết nằm ở phần chú thích đầu file `clap/test/gui_test.cpp`. Ví dụ dưới đây bấm ▶ hai lần:
+Mô tả chi tiết nằm ở phần chú thích đầu file `clap/test/gui_test.cpp`. Trong hai ví dụ dưới đây, `di.wav` là một bản thu guitar DI bất kỳ (chưa qua effect). Ví dụ đầu bấm ▶ hai lần:
 
 ```powershell
-E:\O0987\reaper\clap\build\gui_test.exe E:\O0987\reaper\clap\build\Pedalboard.clap E:\O0987\output\reaper_test\di.wav shot 1354,52 1354,52
+.\reaper\clap\build\gui_test.exe .\reaper\clap\build\Pedalboard.clap di.wav shot 1354,52 1354,52
 ```
 
 ```powershell
-E:\O0987\reaper\clap\build\clap_test.exe E:\O0987\reaper\clap\build\Pedalboard.clap E:\O0987\output\reaper_test\di.wav out.wav 128 4 1
+.\reaper\clap\build\clap_test.exe .\reaper\clap\build\Pedalboard.clap di.wav out.wav 128 4 1
 ```
 
 ## Sửa

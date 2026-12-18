@@ -28,7 +28,7 @@ Guitar → sound card (cổng Hi-Z / Instrument) → USB. Trong app chọn đún
 
 ## Dùng trong REAPER
 
-Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset. Xem `reaper/README.md` để cài và nối M-Track Solo.
+Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset. Dùng được với mọi sound card (audio interface) có cổng cắm guitar. Xem [`reaper/README.md`](reaper/README.md) để cài plugin và thiết lập sound card.
 
 ## Cấu trúc
 
