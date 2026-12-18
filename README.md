@@ -28,7 +28,9 @@ Guitar → sound card (cổng Hi-Z / Instrument) → USB. Trong app chọn đún
 
 ## Dùng trong REAPER
 
-Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset. Dùng được với mọi sound card (audio interface) có cổng cắm guitar. Xem [`reaper/README.md`](reaper/README.md) để cài plugin và thiết lập sound card.
+Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset. Dùng được với mọi sound card (audio interface) có cổng cắm guitar.
+
+**Tải plugin dựng sẵn ở trang [Releases](https://github.com/giahungnguyen10326-a11y/pedalboard/releases/latest)**: `Pedalboard.clap` (Windows 64-bit) và `Pedalboard.jsfx`. Cách cài và thiết lập sound card xem [`reaper/README.md`](reaper/README.md).
 
 ## Cấu trúc
 

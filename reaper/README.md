@@ -7,13 +7,19 @@ Bản plugin của app Pedalboard, chạy trong REAPER, gồm đủ 14 pedal và
 
 ## Cài bản CLAP
 
-Các lệnh trong file này chạy bằng PowerShell, tại thư mục gốc của repo. Repo không kèm sẵn file `Pedalboard.clap` đã biên dịch, nên hãy build trước (xem lệnh `build.bat` bên dưới), rồi mới cài:
+Cách nhanh nhất (Windows 64-bit):
+
+1. Tải `Pedalboard.clap` ở trang [Releases](https://github.com/giahungnguyen10326-a11y/pedalboard/releases/latest).
+2. Chép vào `%LOCALAPPDATA%\Programs\Common\CLAP\` (dán đường dẫn này vào thanh địa chỉ của File Explorer; chưa có thư mục thì tạo mới).
+3. Trong REAPER: **Options → Preferences → Plug-ins → CLAP → Re-scan**. Plugin có tên **Pedalboard (O0987)** trong FX Browser, mục CLAP.
+
+Tự build từ mã nguồn: các lệnh trong file này chạy bằng PowerShell, tại thư mục gốc của repo. Chạy `build.bat` (xem bên dưới), rồi cài bằng:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\reaper\clap\install.ps1
 ```
 
-Script chép `clap\build\Pedalboard.clap` vào `%LOCALAPPDATA%\Programs\Common\CLAP\`. Nếu REAPER đang mở: **Options → Preferences → Plug-ins → CLAP → Re-scan**. Plugin có tên **Pedalboard (O0987)** trong FX Browser, mục CLAP.
+Script chép `clap\build\Pedalboard.clap` vào thư mục CLAP ở trên.
 
 ### Giao diện
 
@@ -75,6 +81,10 @@ Build lại (cần Visual Studio Build Tools 2022 và Node):
 Lệnh này sinh `clap/params_gen.h` từ `js/effects.js` và `js/presets.js`, rồi biên dịch `clap/pedalboard.cpp` với header CLAP trong `clap/third_party/clap` (free-audio/clap 1.2.11, MIT).
 
 ## Cài bản JSFX
+
+Cách nhanh nhất: tải `Pedalboard.jsfx` ở trang [Releases](https://github.com/giahungnguyen10326-a11y/pedalboard/releases/latest). Trong REAPER chọn **Options → Show REAPER resource path in explorer/finder**, chép file vào thư mục `Effects`, rồi thêm FX **Pedalboard** (mục JS) vào track.
+
+Hoặc từ thư mục gốc của repo:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\reaper\install.ps1
