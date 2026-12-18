@@ -38,3 +38,7 @@ Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset
 - `js/app.js` — núm xoay, footswitch, preset, tuner.
 - `js/presets.js`, `js/riff.js` — preset có sẵn; riff mẫu và bộ dò cao độ cho tuner.
 - `js/worklets.js` — bản cũ dùng AudioWorklet, không còn được nạp; có thể xoá.
+
+## Giấy phép
+
+MIT — xem file [LICENSE](LICENSE). Thư viện CLAP trong `reaper/clap/third_party/clap` thuộc dự án free-audio/clap, cũng theo giấy phép MIT.
