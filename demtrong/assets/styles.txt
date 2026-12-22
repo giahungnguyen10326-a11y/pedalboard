@@ -1,0 +1,519 @@
+# Điệu trống và câu dồn trống. Mỗi ký tự là một ô: X mạnh, x thường, o nhẹ, . nghỉ; dấu | chỉ để dễ đọc.
+#
+# = tên | nhóm | PxR | BPM | họ câu dồn | swing (tuỳ chọn)      P phách mỗi ô nhịp, R ô mỗi phách
+# I dạo đầu, A phiên khúc, B điệp khúc. Mỗi dòng dài 1 hoặc 2 ô nhịp.
+# A2, B2: chỉ ghi nhạc cụ khác đi ở ô nhịp cuối của mỗi câu 4 ô nhịp.
+#
+# ~ họ số-phách      câu dồn trống, đánh vào cuối ô nhịp. 1 phách là câu ngắn, từ 2 phách là câu dài.
+
+= Bolero | Trữ tình | 4x4 | 68 | latin
+I
+shaker  X.x.|x.x.|X.x.|x.x.
+xstick  ....|x...|....|....
+conga   ....|....|....|x.x.
+kick    x...|....|x...|....
+A
+shaker  X.x.|x.x.|X.x.|x.x.
+congam  ..o.|....|..o.|....
+xstick  ....|x...|....|....
+conga   ....|....|....|x.x.
+kick    x...|..o.|x...|....
+A2
+tumba   ....|....|..x.|....
+conga   ....|....|....|x.xx
+B
+shaker  X.x.|X.x.|X.x.|X.x.
+bongoh  x.o.|x.o.|x.o.|..o.
+bongol  ....|....|....|x...
+xstick  ....|X...|....|....
+conga   ....|....|....|X.X.
+tumba   ....|....|..x.|....
+kick    X...|..x.|x...|..o.
+B2
+bongoh  x.o.|x.o.|x.xx|..x.
+tumba   ....|....|x.x.|....
+
+= Slow rock | Trữ tình | 4x3 | 62 | ba
+I
+hhc     Xox|xox|Xox|xox
+kick    x..|...|x..|...
+xstick  ...|...|...|x..
+A
+hhc     Xoo|xoo|Xoo|xoo
+xstick  ...|x..|...|x..
+kick    X..|..o|x..|...
+A2
+kick    X..|..x|x.x|...
+B
+ride    Xxx|xxx|Xxx|xxx
+snare   ...|X..|...|X..
+kick    X..|..x|x..|..x
+B2
+hho     ...|...|...|..x
+kick    X..|..x|x.x|..x
+
+= Ballad | Trữ tình | 4x4 | 72 | thang
+I
+hhc     X.o.|x.o.|X.o.|x.o.
+kick    x...|....|x...|....
+A
+hhc     X.o.|x.o.|X.o.|x.o.
+xstick  ....|x...|....|x...
+kick    X...|....|x.x.|....
+A2
+kick    X...|..x.|x...|..x.
+hhc     X.o.|x.o.|X.o.|x.xx
+B
+ride    X.x.|x.x.|X.x.|x.x.
+hhp     ....|x...|....|x...
+snare   ....|X...|....|X...
+kick    X...|...x|x.x.|....
+B2
+snare   ....|X...|...o|X..o
+kick    X...|...x|x.x.|..x.
+
+= Ballad 16 | Trữ tình | 4x4 | 64 | thang
+I
+hhc     Xooo|xooo|Xooo|xooo
+kick    x...|....|x...|....
+A
+hhc     Xoxo|xoxo|Xoxo|xoxo
+xstick  ....|x...|....|x...
+kick    X..x|....|..x.|....
+A2
+kick    X..x|....|x.x.|...x
+B
+hhc     XoXo|XoXo|XoXo|XoXo
+snare   ....|X..o|.o..|X...
+kick    X..x|..x.|x.x.|....
+B2
+hho     ....|....|....|..x.
+hhc     XoXo|XoXo|XoXo|Xo..
+snare   ....|X..o|.o.o|X..o
+
+= Ballad 6/8 | Trữ tình | 2x3 | 52 | ba
+I
+hhc     Xoo|xoo
+kick    x..|...
+A
+hhc     Xoo|xoo
+xstick  ...|x..
+kick    X..|...|X.x|..o
+A2
+kick    X.x|..x
+B
+ride    Xxx|xxx
+hhp     ...|x..
+snare   ...|X..
+kick    X..|..x|X.x|..x
+B2
+snare   ..o|X.o
+
+= Rumba | Trữ tình | 4x4 | 104 | latin
+I
+shaker  X.x.|x.x.|X.x.|x.x.
+claves  x...|..x.|....|x...|....|x...|x...|....
+kick    x...|....|....|x...
+A
+shaker  X.x.|x.x.|X.x.|x.x.
+claves  x...|..x.|....|x...|....|x...|x...|....
+congam  ..o.|x...|..o.|....
+conga   ....|....|....|x.x.
+kick    x...|..x.|....|x...
+A2
+tumba   ....|....|..x.|....
+B
+shaker  X.x.|X.x.|X.x.|X.x.
+claves  x...|..x.|....|x...|....|x...|x...|....
+cowbell x...|x...|x...|x...
+bongoh  x.o.|x.o.|x.o.|..o.
+bongol  ....|....|....|x...
+congam  ..o.|x...|..o.|....
+conga   ....|....|....|X.X.
+kick    X...|..x.|....|x...
+B2
+tumba   ....|....|x.x.|....
+
+= Cha cha cha | Khiêu vũ | 4x4 | 118 | latin
+I
+guirol  x...|....|x...|....
+guiros  ....|x.x.|....|x.x.
+kick    x...|....|x...|....
+A
+guirol  x...|....|x...|....
+guiros  ....|x.x.|....|x.x.
+congam  ..o.|x...|..o.|....
+conga   ....|....|....|x.x.
+kick    X...|..o.|x...|....
+A2
+tumba   ....|....|..x.|....
+B
+cowbell X...|x...|X...|x...
+guirol  x...|....|x...|....
+guiros  ....|x.x.|....|x.x.
+hhc     x.x.|x.x.|x.x.|x.x.
+xstick  ....|x...|....|....
+conga   ....|....|....|X.X.
+tumba   ....|....|..x.|....
+kick    X...|..x.|x...|....
+B2
+tomh    ....|....|....|x.x.
+
+= Valse | Khiêu vũ | 3x4 | 150 | thang
+I
+kick    X...|....|....
+hhc     ....|x...|x...
+A
+kick    X...|....|....
+hhc     x...|x...|x...
+xstick  ....|x...|x...
+A2
+hhc     x...|x...|x.x.
+B
+ride    X...|x...|x.x.
+hhp     ....|x...|....
+snare   ....|x...|x...
+kick    X...|....|....|X...|....|..x.
+B2
+snare   ....|x...|x.x.
+
+= Boston | Khiêu vũ | 3x4 | 88 | thang
+I
+hhc     X.o.|x.o.|x.o.
+kick    x...|....|....
+A
+ride    x.o.|x.o.|x.o.
+hhp     ....|x...|x...
+xstick  ....|....|x...
+kick    X...|....|....|X...|....|..o.
+A2
+xstick  ....|....|x.x.
+B
+ride    X.x.|x.x.|x.x.
+hhp     ....|x...|x...
+snare   ....|x...|X...
+kick    X...|....|....|X...|..x.|....
+B2
+snare   ....|x...|X.oo
+
+= Tango | Khiêu vũ | 4x4 | 120 | thang
+I
+kick    X...|x...|X...|x...
+A
+kick    X...|x...|X...|x...
+hhp     ....|x...|....|x...
+snare   o...|o...|o...|o.x.
+A2
+snare   o...|o...|o...|oooX
+B
+kick    X...|x...|X...|x...
+hhc     X...|x...|X...|x.x.
+snare   x...|x...|x...|x.X.
+tamb    ....|x...|....|x...
+B2
+snare   x...|x...|x...|xxxX
+
+= Disco | Khiêu vũ | 4x4 | 120 | thang
+I
+kick    X...|X...|X...|X...
+hhc     x.x.|x.x.|x.x.|x.x.
+A
+kick    X...|X...|X...|X...
+snare   ....|X...|....|X...
+hhc     x.xx|x.xx|x.xx|x.xx
+A2
+hho     ....|....|....|..x.
+hhc     x.xx|x.xx|x.xx|x...
+B
+kick    X...|X...|X...|X...
+snare   ....|X...|....|X...
+hhc     x..x|x..x|x..x|x..x
+hho     ..x.|..x.|..x.|..x.
+tamb    ....|x...|....|x...
+B2
+snare   ....|X...|....|X.xx
+
+= Twist | Khiêu vũ | 4x4 | 160 | thang
+I
+ride    X.x.|X.x.|X.x.|X.x.
+kick    X...|....|X...|....
+A
+hhc     X.x.|X.x.|X.x.|X.x.
+snare   ....|X.x.|....|X...
+kick    X...|....|X...|....
+A2
+snare   ....|X.x.|....|X.x.
+B
+ride    X.x.|X.x.|X.x.|X.x.
+snare   ....|X.X.|....|X...
+kick    X...|....|X.x.|....
+tamb    ....|x...|....|x...
+B2
+snare   ....|X.X.|....|X.X.
+
+= Pop | Sôi động | 4x4 | 100 | thang
+I
+hhc     X.x.|x.x.|X.x.|x.x.
+kick    X...|....|X...|....
+A
+hhc     X.x.|x.x.|X.x.|x.x.
+snare   ....|x...|....|x...
+kick    X...|...x|..x.|....
+A2
+hho     ....|....|....|..x.
+hhc     X.x.|x.x.|X.x.|x...
+B
+ride    X.x.|X.x.|X.x.|X.x.
+snare   ....|X...|....|X...
+kick    X...|...x|x.x.|....
+tamb    ....|x...|....|x...
+B2
+snare   ....|X..o|.o..|X...
+kick    X...|...x|x.x.|..x.
+
+= Rock | Sôi động | 4x4 | 122 | thang
+I
+hhc     X.x.|X.x.|X.x.|X.x.
+kick    X...|....|X...|....
+A
+hhc     X.x.|X.x.|X.x.|X.x.
+snare   ....|X...|....|X...
+kick    X...|....|X.x.|....
+A2
+kick    X...|..x.|X.x.|..x.
+B
+hho     x...|x...|x...|x...
+snare   ....|X...|....|X...
+kick    X...|..x.|X.x.|....
+B2
+crash   ....|....|....|x...
+kick    X...|..x.|X.x.|X...
+
+= Funk | Sôi động | 4x4 | 100 | thang
+I
+hhc     Xoxo|Xoxo|Xoxo|Xoxo
+kick    X...|....|..x.|....
+A
+hhc     Xoxo|Xoxo|Xoxo|Xoxo
+snare   ....|X..o|.o..|X...
+kick    X.x.|....|..x.|.x..
+A2
+hho     ....|....|....|..x.
+hhc     Xoxo|Xoxo|Xoxo|X...
+B
+ride    X.x.|X.x.|X.x.|X.x.
+snare   ....|X..o|.o.o|X..o
+kick    X.x.|..x.|..xx|....
+B2
+snare   ....|X..o|.oo.|X.oX
+
+= R&B | Sôi động | 4x4 | 84 | thang | 60
+I
+hhc     X.o.|x.o.|X.o.|x.o.
+kick    x...|....|..x.|....
+A
+hhc     X.x.|x.x.|X.x.|x.xo
+xstick  ....|X...|....|X...
+kick    X...|...x|..x.|....
+A2
+hho     ....|....|....|..x.
+hhc     X.x.|x.x.|X.x.|x...
+B
+hhc     X.xo|x.x.|X.xo|x.x.
+snare   ....|X...|...o|X...
+kick    X..x|...x|..x.|....
+tamb    ....|x...|....|x...
+B2
+kick    X..x|...x|.xx.|..x.
+
+= Bossa nova | Thế giới | 4x4 | 128 | latin
+I
+hhc     x.x.|x.x.|x.x.|x.x.
+kick    x..x|x..x|x..x|x..x
+A
+hhc     x.x.|x.x.|x.x.|x.x.
+hhp     ....|x...|....|x...
+xstick  x...|..x.|....|x...|....|x...|..x.|....
+kick    x..o|x..o|x..o|x..o
+B
+ride    X.x.|x.x.|X.x.|x.x.
+hhp     ....|x...|....|x...
+xstick  X...|..x.|....|x...|....|x...|..x.|....
+shaker  xxXx|xxXx|xxXx|xxXx
+kick    x..x|x..x|x..x|x..x
+B2
+xstick  ....|x...|..x.|..x.
+
+= Reggae | Thế giới | 4x4 | 76 | thang | 40
+I
+hhc     x.X.|x.X.|x.X.|x.X.
+A
+hhc     x.X.|x.X.|x.X.|x.Xo
+xstick  ....|....|X...|....
+kick    ....|....|X...|....
+A2
+hho     ....|....|....|..x.
+hhc     x.X.|x.X.|x.X.|x...
+B
+hhc     x.Xo|x.X.|x.Xo|x.X.
+snare   ....|....|X...|....
+xstick  ....|..x.|....|.x..
+kick    x...|x...|X...|x...
+B2
+snare   ....|....|X..o|..x.
+
+= Swing | Thế giới | 4x3 | 132 | ba
+I
+ride    X..|x.x|X..|x.x
+hhp     ...|x..|...|x..
+A
+ride    X..|x.x|X..|x.x
+hhp     ...|x..|...|x..
+kick    o..|o..|o..|o..
+A2
+xstick  ...|...|...|x..
+B
+ride    X..|X.x|X..|X.x
+hhp     ...|x..|...|x..
+snare   ...|..o|...|x..
+kick    x..|o..|x..|o..
+B2
+snare   ...|..x|...|x.x
+
+= Blues | Thế giới | 4x3 | 96 | ba
+I
+hhc     X.x|x.x|X.x|x.x
+kick    X..|...|X..|...
+A
+hhc     X.x|x.x|X.x|x.x
+snare   ...|x..|...|x..
+kick    X..|..x|X..|...
+A2
+kick    X..|..x|X.x|..x
+B
+ride    X.x|X.x|X.x|X.x
+snare   ...|X..|...|X..
+kick    X..|..x|X.x|...
+hhp     ...|x..|...|x..
+B2
+snare   ...|X.o|..o|X.o
+
+# ---------------- Câu dồn trống: nhịp thẳng ----------------
+~ thang 1
+snare   oxxX
+kick    x...
+
+~ thang 1
+snare   x.X.
+tomh    .x..
+toml    ...x
+kick    x...
+
+~ thang 1
+tomh    X.x.
+toml    ..xX
+kick    x...
+
+~ thang 2
+snare   X.xx|....
+tomh    ....|Xx..
+toml    ....|..Xx
+kick    x...|x...
+
+~ thang 2
+snare   ooxx|XxX.
+toml    ....|...X
+kick    x...|x...
+
+~ thang 2
+snare   X..x|..X.
+tomh    .xx.|....
+toml    ....|Xx.X
+kick    x...|x...
+
+~ thang 2
+tomh    X.xx|....
+toml    ....|X.xx
+snare   ....|...X
+kick    x...|x...
+
+~ thang 4
+snare   X.x.|X.xx|....|....
+tomh    ....|....|X.xx|....
+toml    ....|....|....|X.xx
+kick    x...|x...|x...|x...
+
+~ thang 4
+snare   X...|x.x.|X...|XxXx
+tomh    ..x.|....|..x.|....
+toml    ....|..X.|....|....
+kick    x...|x...|x...|x...
+
+~ thang 4
+snare   x.x.|x.x.|xxxx|XXXX
+kick    X...|X...|X...|X...
+
+# ---------------- Câu dồn trống: nhịp chùm ba ----------------
+~ ba 1
+snare   xxX
+kick    x..
+
+~ ba 1
+tomh    Xx.
+toml    ..X
+kick    x..
+
+~ ba 2
+snare   Xxx|...
+tomh    ...|Xx.
+toml    ...|..X
+kick    x..|x..
+
+~ ba 2
+snare   X.x|XxX
+kick    x..|x..
+
+~ ba 2
+tomh    Xxx|...
+toml    ...|Xxx
+kick    x..|x..
+
+~ ba 4
+snare   X.x|Xxx|...|...
+tomh    ...|...|Xxx|...
+toml    ...|...|...|Xxx
+kick    x..|x..|x..|x..
+
+# ---------------- Câu dồn trống: Latin ----------------
+~ latin 1
+conga   x.xx
+tumba   ..x.
+kick    x...
+
+~ latin 1
+tomh    X.xx
+kick    x...
+
+~ latin 2
+bongoh  x.xx|....
+conga   ....|X.x.
+tumba   ....|..xX
+kick    x...|x...
+
+~ latin 2
+tomh    X.x.|x...
+toml    ....|..XX
+xstick  x...|x...
+kick    x...|x...
+
+~ latin 2
+snare   ..xx|X...
+tomh    ....|..x.
+toml    ....|...X
+kick    x...|x...
+
+~ latin 4
+xstick  X...|x.x.|....|....
+tomh    ....|....|X.xx|....
+toml    ....|....|....|X.X.
+kick    x...|x...|x...|x...

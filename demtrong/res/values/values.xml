@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Đệm Trống</string>
+    <!-- Màu nhà hát: nhung đỏ rượu, đèn vàng, trống xanh kim tuyến. Sân khấu luôn tối nên app chỉ có một bộ màu. -->
+    <color name="bg">#170A0E</color>
+    <color name="surface">#22111A</color>
+    <color name="surface_top">#321A24</color>
+    <color name="text">#FBF1E2</color>
+    <color name="muted">#C6ABA3</color>
+    <color name="line">#4D2C38</color>
+    <color name="accent">#DFA03A</color>
+    <color name="accent_top">#F7CF7A</color>
+    <color name="on_accent">#2A1406</color>
+    <color name="velvet">#5A1830</color>
+    <color name="veil">#99120509</color>
+    <color name="teal">#0A464C</color>
+    <color name="teal_lit">#15757C</color>
+    <style name="App" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

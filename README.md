@@ -41,6 +41,27 @@ Thư mục `reaper/` có bản plugin CLAP và JSFX với đủ pedal và preset
 - `js/presets.js`, `js/riff.js` — preset có sẵn; riff mẫu và bộ dò cao độ cho tuner.
 - `js/worklets.js` — bản cũ dùng AudioWorklet, không còn được nạp; có thể xoá.
 
+## Đệm Trống (app Android)
+
+Thư mục `demtrong/` là một app Android riêng: chọn điệu, trống đệm cho người hát hoặc đàn, tự dồn trống khi chuyển đoạn và tự kết bài. Chạy không cần mạng, từ Android 10 trở lên.
+
+- **Tự bấm:** bấm Dạo đầu, Phiên khúc, Điệp khúc lúc nào cũng được; trống dồn một câu rồi sang đoạn mới đúng đầu ô nhịp. Có nút Dồn trống và Kết bài.
+- **Theo bài:** xếp sẵn các đoạn và số ô nhịp, trống tự chạy từ đầu đến kết. Lưu được nhiều bài, mỗi bài nhớ điệu và tempo riêng.
+- 20 điệu: Bolero, Slow rock, Ballad, Rumba, Cha cha cha, Valse, Boston, Tango, Disco, Twist, Pop, Rock, Bossa nova…
+- Trống chạy tiếp khi mở app khác xem lời hoặc tắt màn hình.
+- Sân khấu có dàn trống chuyển động theo đúng tiếng đang vang: dùi vung, trống nảy, chũm chọe lắc, đèn chân sân khấu là phách. Chạm vào trống nào thì trống đó kêu. Điệu Latin có thêm conga, bongo và đồ gõ.
+
+Build (cần JDK 17, Android build-tools 35, platform 35; không cần Gradle):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File demtrong\build.ps1 -Install -Adb C:\duong-dan\adb.exe
+```
+
+- `assets/styles.txt` là các điệu và câu dồn, viết bằng ký tự, sửa được bằng Notepad. Script build kiểm tra lại toàn bộ điệu trước khi đóng gói.
+- `src/vn/demtrong/Engine.java` là phần đánh trống, không phụ thuộc Android; `test/EngineTest.java` chạy nó trên máy tính.
+- `KitArt.java` vẽ dàn trống bằng code, `KitScene.java` lo chuyển động. `test/preview/` vẽ sân khấu ra ảnh PNG trên máy tính, không cần điện thoại.
+- `assets/kit.pcm` tạo bởi `tools/make_kit.py` từ [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) của Versilian Studios và Karoryfer Samples, giấy phép CC0.
+
 ## Giấy phép
 
 MIT — xem file [LICENSE](LICENSE). Thư viện CLAP trong `reaper/clap/third_party/clap` thuộc dự án free-audio/clap, cũng theo giấy phép MIT.
